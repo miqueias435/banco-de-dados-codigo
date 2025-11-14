@@ -1,0 +1,61 @@
+// codigo de banco de dados teste//
+
+DROP TABLE IF EXISTS aluno_materia;
+DROP TABLE IF EXISTS materia;
+DROP TABLE IF EXISTS aluno;
+
+CREATE TABLE aluno (
+    id_aluno INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100),
+    endereco VARCHAR(255),
+    Email VARCHAR(100),
+    Telefone VARCHAR(20),
+    Data_nascimento DATE
+);
+
+CREATE TABLE materia (
+    id_materia INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100)
+);
+
+CREATE TABLE aluno_materia (
+    id_aluno INT,
+    id_materia INT,
+    PRIMARY KEY (id_aluno, id_materia),
+    FOREIGN KEY (id_aluno) REFERENCES aluno(id_aluno),
+    FOREIGN KEY (id_materia) REFERENCES materia(id_materia)
+);
+
+INSERT INTO aluno (nome, endereco, Email) 
+VALUES ('João da Silva', 'Rua A, 123', 'joao@email.com');
+
+INSERT INTO aluno (nome, endereco, Email) 
+VALUES ('Maria Oliveira', 'Av. B, 456', 'maria@email.com');
+
+INSERT INTO materia (nome)
+VALUES ('Matemática');
+
+INSERT INTO materia (nome)
+VALUES ('Banco de Dados');
+
+INSERT INTO materia (nome)
+VALUES ('Programação Web');
+
+INSERT INTO aluno_materia (id_aluno, id_materia)
+VALUES (1, 1);
+
+INSERT INTO aluno_materia (id_aluno, id_materia)
+VALUES (1, 2);
+
+INSERT INTO aluno_materia (id_aluno, id_materia)
+VALUES (2, 3);
+
+SELECT 
+    a.nome AS nome_aluno,
+    m.nome AS nome_materia
+FROM 
+    aluno AS a
+JOIN 
+    aluno_materia AS am ON a.id_aluno = am.id_aluno
+JOIN 
+    materia AS m ON am.id_materia = m.id_materia;
